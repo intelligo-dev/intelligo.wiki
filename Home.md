@@ -1,132 +1,46 @@
-# Intelligo AI chatbot framework
+# Intelligo
 
-[![NPM](https://nodei.co/npm/intelligo.png?downloads=true&downloadRank=true&stars=true)](https://nodei.co/npm/intelligo/)
+**The application framework for vertical AI SaaS.**
 
-Intelligo is a JavaScript Framework to build Facebook Messenger's Chat bots.
+You build the agent, with the AI framework you already use. Intelligo is everything around it: auth, workspaces and roles, plans, credits, Stripe billing, the execution boundary (admit, settle, audit), conversations, documents, jobs, an admin console and a page registry. All of it is tested, typed, and yours.
 
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/c7f41b9927fe4d2a9b18e564e23294cc)](https://www.codacy.com/app/tortuvshin/intelligo?utm_source=github.com&utm_medium=referral&utm_content=techstar-cloud/intelligo&utm_campaign=badger)
-[![npm](https://img.shields.io/npm/v/intelligo.svg?style=plastic)](https://www.npmjs.com/package/intelligo)
-[![npm](https://img.shields.io/npm/dt/intelligo.svg?style=plastic)](https://www.npmjs.com/package/intelligo)
-[![GitHub license](https://img.shields.io/github/license/techstar-cloud/intelligo.svg)](https://github.com/techstar-cloud/intelligo/blob/master/LICENSE)
-[![Twitter](https://img.shields.io/twitter/url/https/github.com/techstar-cloud/intelligo.svg?style=social)](https://twitter.com/intent/tweet?text=Wow:&url=https%3A%2F%2Fgithub.com%2Ftechstar-cloud%2Fintelligo)
-[![Backers on Open Collective](https://opencollective.com/intelligo/backers/badge.svg)](#backers) 
-[![Sponsors on Open Collective](https://opencollective.com/intelligo/sponsors/badge.svg)](#sponsors) 
+[Website](https://intelligo.dev) · [Docs](https://intelligo.dev/docs) · [Blocks](https://intelligo.dev/blocks) · [Components](https://intelligo.dev/components) · [Architecture](https://intelligo.dev/architecture) · [npm](https://www.npmjs.com/org/intelligo-dev)
 
-## Installation
+> **The documentation lives at [intelligo.dev/docs](https://intelligo.dev/docs).** It is generated from this repository's source, so it always matches the published release. This wiki only points to it. It does not keep a second copy that could drift.
 
-```
-npm install intelligo --save
+## Quickstart
+
+You need Node 22.14+, pnpm 9, and PostgreSQL with pgvector.
+
+```bash
+pnpm dlx @intelligo-dev/cli create my-app
 ```
 
-## Example
+The CLI asks which pages you want and installs them as your own source. Full walkthrough: [Getting started](https://intelligo.dev/docs/getting-started).
 
-```js
-'use strict';
+## Where to go
 
-const express = require('express'),
-      Intelligo = require('intelligo');
-      
-const app = express();
+| You want to…                        | Read                                                                                       |
+| ----------------------------------- | ------------------------------------------------------------------------------------------ |
+| Create and run an app               | [Getting started](https://intelligo.dev/docs/getting-started)                              |
+| Understand what Intelligo owns      | [The boundary](https://intelligo.dev/docs/concepts/boundary)                               |
+| Plug in your own agent              | [Bring your agent](https://intelligo.dev/docs/guides/bring-your-agent)                     |
+| Charge for AI usage                 | [Credits and money](https://intelligo.dev/docs/concepts/credits-and-money)                 |
+| Install pages                       | [Installing blocks](https://intelligo.dev/docs/registry)                                   |
+| Ship it                             | [Deploying](https://intelligo.dev/docs/guides/deploy)                                      |
+| Look up a package or a CLI command  | [Packages](https://intelligo.dev/docs/packages) · [CLI](https://intelligo.dev/docs/cli)    |
 
-const bot = new Intelligo({
-  PAGE_ACCESS_TOKEN: 'PAGE_ACCESS_TOKEN',
-  VALIDATION_TOKEN: 'VALIDATION_TOKEN',
-  APP_SECRET: 'APP_SECRET',
-  app: app
-});
+See [[Documentation]] for the full map.
 
-bot.initWebhook();
+## Project
 
-//Train the neural network with an array of training data.
-bot.learn([
-  { input: 'I feel great about the world!', output: 'happy' },
-  { input: 'The world is a terrible place!', output: 'sad' },
-]);
+- [Changelog](https://github.com/intelligo-dev/intelligo/blob/main/CHANGELOG.md)
+- [Releases](https://github.com/intelligo-dev/intelligo/releases)
+- [Contributing](https://github.com/intelligo-dev/intelligo/blob/main/CONTRIBUTING.md)
+- [Issues](https://github.com/intelligo-dev/intelligo/issues)
 
-//Subscribe to messages sent by the user with the bot.on() method.
-bot.on('message', (event) => {
-   
-  const senderID = event.sender.id,
-        message = event.message;
-      
-  if (message.text) {
-      const result = bot.answer(message.text);
-      bot.sendTextMessage(senderID, result);
-  } 
-});
-app.set('port', process.env.PORT || 5000);
-app.listen(app.get('port'), function() {
-  console.log('Server is running on port', app.get('port'));
-});
-```
-
-### Training
-
-Use `bot.learn()` to train the neural network with an array of training data. The network has to be trained with all the data in bulk in one call to `bot.learn()`. More training patterns will probably take longer to train, but will usually result in a network better at classifying new patterns.
-
-Example using strings with inputs and outputs:
-
-```js
-bot.learn([
-    { input: 'I feel great about the world!', output: 'happy' },
-    { input: 'The world is a terrible place!', output: 'sad' },
-  ]);
-  
-var result = bot.answer('I feel great about the world!');  // 'happy'
-```
-
-#### `bot.on('message', (event));`
-
-Triggered when a message is sent to the bot.
-
-```js
-bot.on('message', (event) => {
-   
-  if (message.text) {
-      const result = bot.answer(message.text);
-      bot.sendTextMessage(event.sender.id, event.message);
-  } 
-});
-```
-
-## Docs
-
-#### Coming soon ...
-
-## Contributors
-
-You may contribute in several ways like creating new features, fixing bugs, improving documentation and examples
-or translating any document here to your language. [Find more information in CONTRIBUTING.md](CONTRIBUTING.md).
-<a href="https://github.com/techstar-cloud/intelligo/graphs/contributors">Contributors</a>
-
-This project exists thanks to all the people who contribute. 
-<a href="https://github.com/techstar-cloud/intelligo/contributors"><img src="https://opencollective.com/intelligo/contributors.svg?width=890&button=false" /></a>
-
-
-## Backers
-
-Thank you to all our backers! 🙏 [[Become a backer](https://opencollective.com/intelligo#backer)]
-
-<a href="https://opencollective.com/intelligo#backers" target="_blank"><img src="https://opencollective.com/intelligo/backers.svg?width=890"></a>
-
-
-## Sponsors
-
-Support this project by becoming a sponsor. Your logo will show up here with a link to your website. [[Become a sponsor](https://opencollective.com/intelligo#sponsor)]
-
-<a href="https://opencollective.com/intelligo/sponsor/0/website" target="_blank"><img src="https://opencollective.com/intelligo/sponsor/0/avatar.svg"></a>
-<a href="https://opencollective.com/intelligo/sponsor/1/website" target="_blank"><img src="https://opencollective.com/intelligo/sponsor/1/avatar.svg"></a>
-<a href="https://opencollective.com/intelligo/sponsor/2/website" target="_blank"><img src="https://opencollective.com/intelligo/sponsor/2/avatar.svg"></a>
-<a href="https://opencollective.com/intelligo/sponsor/3/website" target="_blank"><img src="https://opencollective.com/intelligo/sponsor/3/avatar.svg"></a>
-<a href="https://opencollective.com/intelligo/sponsor/4/website" target="_blank"><img src="https://opencollective.com/intelligo/sponsor/4/avatar.svg"></a>
-<a href="https://opencollective.com/intelligo/sponsor/5/website" target="_blank"><img src="https://opencollective.com/intelligo/sponsor/5/avatar.svg"></a>
-<a href="https://opencollective.com/intelligo/sponsor/6/website" target="_blank"><img src="https://opencollective.com/intelligo/sponsor/6/avatar.svg"></a>
-<a href="https://opencollective.com/intelligo/sponsor/7/website" target="_blank"><img src="https://opencollective.com/intelligo/sponsor/7/avatar.svg"></a>
-<a href="https://opencollective.com/intelligo/sponsor/8/website" target="_blank"><img src="https://opencollective.com/intelligo/sponsor/8/avatar.svg"></a>
-<a href="https://opencollective.com/intelligo/sponsor/9/website" target="_blank"><img src="https://opencollective.com/intelligo/sponsor/9/avatar.svg"></a>
-
-
+Looking for the 2018 Messenger chatbot library? See [[Legacy chatbot framework|Legacy-chatbot-framework]].
 
 ## License
 
-[MIT](LICENSE).
+[Apache-2.0](https://github.com/intelligo-dev/intelligo/blob/main/LICENSE)
